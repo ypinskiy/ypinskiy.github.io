@@ -1,0 +1,507 @@
+/* ============================================================
+   MissionPatch — visual theme (see themes/MissionPatch.md)
+   NASA-punk: the space race as if it never ended. Titanium white
+   and aerospace orange, riveted modules, mission-control readouts.
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+/* ===== Design tokens ===== */
+:root {
+	color-scheme: light;
+	--primary: #F97316;
+	--primary-hover: #EA580C;
+	--on-primary: #16181B;
+	--secondary: #667079;
+	--link: #0B3D91;
+	--ink: #1B1F23;
+	--surface: #E9EBEC;
+	--surface-glass: rgba(245, 246, 246, 0.85);
+	--surface-solid: #F5F6F6;
+	--nasa-blue: #0B3D91;
+	--warning-yellow: #FFC800;
+	--silver: #C7CCD1;
+	--panel-gray: #D9DCDE;
+	--space-black: #14171A;
+	--font-display: "Libre Franklin", system-ui, sans-serif;
+	--font-body: "Libre Franklin", system-ui, sans-serif;
+	--font-mono: "IBM Plex Mono", ui-monospace, monospace;
+	--radius-sm: 4px;
+	--radius-md: 8px;
+	--radius-lg: 12px;
+	--radius-xl: 16px;
+	--radius-full: 9999px;
+	--space-xs: 4px;
+	--space-sm: 8px;
+	--space-md: 16px;
+	--space-lg: 24px;
+	--space-xl: 40px;
+	--space-xxl: 64px;
+	--content-max: 1120px;
+	--module-shadow: 0 2px 8px rgba(20, 23, 26, 0.08);
+	/* Corner rivets: four small silver studs */
+	--rivets:
+		radial-gradient(circle 3px at 14px 14px, #A9AFB5 2px, transparent 3px),
+		radial-gradient(circle 3px at calc(100% - 14px) 14px, #A9AFB5 2px, transparent 3px),
+		radial-gradient(circle 3px at 14px calc(100% - 14px), #A9AFB5 2px, transparent 3px),
+		radial-gradient(circle 3px at calc(100% - 14px) calc(100% - 14px), #A9AFB5 2px, transparent 3px);
+	/* Warning stripes: warning yellow and space black */
+	--stripes: repeating-linear-gradient(-45deg, var(--warning-yellow) 0 10px, var(--space-black) 10px 20px);
+	/* Retro film grain — a whisper of memory */
+	--grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.05'/></feComponentTransfer></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* ===== Base: module-interior light under faint retro grain ===== */
+body {
+	font-family: var(--font-body);
+	color: var(--ink);
+	background-color: var(--surface);
+	background-image: var(--grain);
+	background-attachment: fixed;
+}
+
+::selection {
+	background: var(--primary);
+	color: var(--on-primary);
+}
+
+h1, h2, h3, h4 {
+	font-family: var(--font-display);
+	color: var(--ink);
+	text-wrap: balance;
+	margin: 0 0 var(--space-md);
+}
+
+p {
+	text-wrap: pretty;
+}
+
+a {
+	color: var(--link);
+	text-decoration: none;
+	transition: color 160ms cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+a:hover {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 3px;
+}
+
+a:focus-visible,
+.btn:focus-visible,
+.theme-switcher select:focus-visible {
+	outline: 2px solid var(--nasa-blue);
+	outline-offset: 3px;
+}
+
+/* ===== Skip link focus state ===== */
+.skip-link:focus {
+	padding: var(--space-sm) var(--space-lg);
+	background: var(--surface-solid);
+	border: 1px solid var(--nasa-blue);
+	color: var(--nasa-blue);
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	text-decoration: none;
+	border-radius: var(--radius-full);
+	box-shadow: var(--module-shadow);
+}
+
+/* ===== Section headings & kickers: stencil on a laminated badge ===== */
+.section {
+	position: relative;
+}
+
+/* Warning-stripe keel under every section, echoing the hero panel's band */
+.section::after {
+	content: "";
+	position: absolute;
+	left: var(--space-lg);
+	right: var(--space-lg);
+	bottom: 0;
+	height: 5px;
+	border-radius: var(--radius-sm);
+	background: var(--stripes);
+}
+
+.section-title {
+	margin-bottom: var(--space-xl);
+}
+
+.section-kicker {
+	display: flex;
+	width: fit-content;
+	margin: 0 auto var(--space-sm);
+	padding: 6px var(--space-md);
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--secondary);
+	background: var(--surface-solid);
+	border: 1px solid var(--silver);
+	border-radius: var(--radius-full);
+}
+
+/* ===== Nav: white module panel ===== */
+#nav {
+	padding: var(--space-sm) var(--space-md);
+	background: var(--surface-glass);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	border: 1px solid var(--silver);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--module-shadow);
+}
+
+#nav a {
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	text-decoration: none;
+	color: var(--secondary);
+	padding: var(--space-sm) var(--space-md);
+	border-radius: var(--radius-full);
+	transition: color 160ms cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+#nav a:hover {
+	color: var(--nasa-blue);
+}
+
+/* ===== Theme switcher: module panel, top right ===== */
+.theme-switcher {
+	padding: var(--space-sm) var(--space-md);
+	background: var(--surface-glass);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	border: 1px solid var(--silver);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--module-shadow);
+}
+
+.theme-switcher select {
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--ink);
+	background: transparent;
+	border: 0;
+	cursor: pointer;
+}
+
+/* ===== Hero ===== */
+
+/* Cool overhead module lighting — institutional, not moody */
+#hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(60% 45% at 50% 30%, rgba(255, 255, 255, 0.5), transparent 70%);
+	pointer-events: none;
+}
+
+/* Portrait: beveled silver well */
+.portrait-frame {
+	width: 160px;
+	height: 160px;
+	background: var(--panel-gray);
+	border: 1px solid var(--silver);
+	border-radius: var(--radius-lg);
+	box-shadow: inset 2px 2px 0 rgba(20, 23, 26, 0.08), inset -2px -2px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* The capsule: white module with a warning-stripe keel */
+.hero-panel {
+	padding: var(--space-xl);
+	background: var(--surface-glass);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	border: 1px solid var(--silver);
+	border-radius: var(--radius-xl);
+	box-shadow: var(--module-shadow);
+	background-image: var(--rivets);
+	background-repeat: no-repeat;
+}
+
+.hero-panel::after {
+	content: "";
+	position: absolute;
+	left: var(--radius-xl);
+	right: var(--radius-xl);
+	bottom: var(--space-md);
+	height: 5px;
+	border-radius: var(--radius-sm);
+	background: var(--stripes);
+}
+
+.hero-caption {
+	font-size: 18px;
+	color: var(--secondary);
+	margin-bottom: var(--space-lg);
+}
+
+/* ===== Buttons: capsules a hand can grip ===== */
+.btn {
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	border-radius: var(--radius-full);
+	border: 1px solid transparent;
+	transition: background-color 160ms cubic-bezier(0.2, 0, 0.2, 1), border-color 160ms cubic-bezier(0.2, 0, 0.2, 1), color 160ms cubic-bezier(0.2, 0, 0.2, 1), transform 160ms cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+.btn:active {
+	transform: translateY(1px);
+}
+
+/* Aerospace orange with stencil-dark lettering — never white on orange */
+.btn-primary {
+	background: var(--primary);
+	color: var(--on-primary);
+}
+
+.btn-primary:hover {
+	background: var(--primary-hover);
+}
+
+.btn-glass {
+	background: var(--surface-solid);
+	color: var(--ink);
+	border-color: var(--silver);
+}
+
+.btn-glass:hover {
+	border-color: var(--secondary);
+}
+
+/* Meatball blue — the flag accent, used with intent */
+.btn-neon {
+	background: var(--nasa-blue);
+	color: #FFFFFF;
+}
+
+.btn-neon:hover {
+	background: #093377;
+}
+
+.scroll-prompt {
+	color: var(--secondary);
+	border-radius: var(--radius-full);
+	padding: var(--space-sm);
+	transition: color 160ms cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+.scroll-prompt:hover {
+	color: var(--ink);
+}
+
+/* ===== Cards: riveted module panels, repeated without variation ===== */
+.card {
+	background-color: var(--surface-solid);
+	background-image: var(--rivets);
+	background-repeat: no-repeat;
+	border: 1px solid var(--silver);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--module-shadow);
+	padding: var(--space-lg);
+}
+
+.card h3 {
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.25;
+	margin-bottom: var(--space-sm);
+}
+
+.card h4 {
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--secondary);
+	margin-bottom: var(--space-sm);
+}
+
+.card p {
+	color: var(--ink);
+}
+
+.card p:last-child {
+	margin-bottom: 0;
+}
+
+/* CRT readout line */
+.card-meta {
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 400;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--secondary);
+	margin-bottom: var(--space-md);
+}
+
+/* ===== Chips: laminated badges ===== */
+.chips li {
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--secondary);
+	background: transparent;
+	border: 1px solid var(--silver);
+	border-radius: var(--radius-full);
+	padding: var(--space-sm) var(--space-md);
+}
+
+/* ===== Project screenshots: mounted instrumentation ===== */
+.screenshot {
+	border: 1px solid var(--silver);
+	border-radius: var(--radius-md);
+	box-shadow: inset 2px 2px 0 rgba(20, 23, 26, 0.06);
+}
+
+/* ===== Badges: mission patches ===== */
+.badge {
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	border-radius: var(--radius-full);
+	padding: var(--space-xs) 12px;
+}
+
+.badge-new {
+	background: var(--primary);
+	color: var(--on-primary);
+}
+
+.badge-archived {
+	background: var(--silver);
+	color: var(--ink);
+}
+
+/* ===== Footer: the backwall continues ===== */
+#links::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(rgba(20, 23, 26, 0.05), transparent 50%);
+	pointer-events: none;
+}
+
+.link-card {
+	background: var(--surface-solid);
+	border: 1px solid var(--silver);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--module-shadow);
+	font-family: var(--font-mono);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--ink);
+	text-decoration: none;
+	transition: border-color 160ms cubic-bezier(0.2, 0, 0.2, 1), color 160ms cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+.link-card:hover {
+	border-color: var(--nasa-blue);
+	color: var(--nasa-blue);
+	text-decoration: none;
+}
+
+.link-card svg {
+	stroke: var(--secondary);
+	transition: stroke 160ms cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+.link-card:hover svg {
+	stroke: var(--nasa-blue);
+}
+
+footer .copyright {
+	font-family: var(--font-mono);
+	font-size: 12px;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--secondary);
+	margin-top: var(--space-xl);
+	margin-bottom: 0;
+}
+
+/* ===== Responsive (theme-level) ===== */
+@media screen and (max-width: 720px) {
+	#nav {
+		gap: 0;
+	}
+
+	#nav a {
+		padding: var(--space-sm);
+		letter-spacing: 0.06em;
+	}
+
+	.hero-panel {
+		padding: var(--space-lg);
+	}
+
+	.hero-panel::after {
+		left: var(--space-lg);
+		right: var(--space-lg);
+	}
+}
+
+/* ===== Forced Colors Mode: keep module boundaries visible ===== */
+@media (forced-colors: active) {
+
+	.card,
+	.link-card,
+	#nav,
+	.hero-panel,
+	.btn-glass,
+	.chips li,
+	.theme-switcher,
+	.section-kicker {
+		border: 1px solid CanvasText;
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+
+	.btn-primary {
+		border: 1px solid ButtonText;
+	}
+}
+
+/* ===== Reduced motion: switches snap, nothing travels ===== */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.btn,
+	.link-card,
+	#nav a,
+	a,
+	.scroll-prompt,
+	.link-card svg {
+		transition: none;
+	}
+
+	.btn:active {
+		transform: none;
+	}
+}

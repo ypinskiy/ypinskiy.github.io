@@ -1,0 +1,502 @@
+/* ============================================================
+   AmberRelay — visual theme (see themes/AmberRelay.md)
+   The used future: heavy, mechanical, human-operated. Luminous
+   screens over muted hardware, glowing amber in the dark.
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+/* ===== Design tokens ===== */
+:root {
+	color-scheme: dark;
+	--primary: #FFB000;
+	--primary-hover: #FFC63D;
+	--on-primary: #1A1206;
+	--secondary: #8A7B5C;
+	--link: #FFB000;
+	--ink: #F5E9D0;
+	--surface: #16130E;
+	--surface-glass: rgba(26, 22, 15, 0.92);
+	--surface-solid: #1E1A12;
+	--phosphor-green: #33FF66;
+	--phosphor-amber: #FFB000;
+	--phosphor-white: #E8F4E8;
+	--hazard: #F2C700;
+	--alarm: #D7261E;
+	--font-display: "Share Tech Mono", "Courier New", monospace;
+	--font-body: "Share Tech Mono", "Courier New", monospace;
+	--radius-sm: 2px;
+	--radius-md: 2px;
+	--radius-lg: 0px;
+	--radius-xl: 0px;
+	--radius-full: 2px;
+	--space-xs: 4px;
+	--space-sm: 8px;
+	--space-md: 16px;
+	--space-lg: 24px;
+	--space-xl: 40px;
+	--space-xxl: 64px;
+	--content-max: 1120px;
+	/* Hardware */
+	--seam: #3A3324;
+	--plate-border: #4A4232;
+	--well: #12100B;
+	--key-top: #2A2620;
+	--key-base: #1E1A12;
+	--key-throw: #0C0A07;
+	/* Display physics */
+	--bloom: 0 0 8px rgba(255, 176, 0, 0.3);
+	--bloom-green: 0 0 8px rgba(51, 255, 102, 0.3);
+	--scanlines: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px);
+	--bezel-inset: inset 0 1px 0 rgba(255, 255, 255, 0.05), inset 0 -2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== Base: warm near-black chassis ===== */
+body {
+	font-family: var(--font-body);
+	color: var(--ink);
+	background-color: var(--surface);
+	/* Fixed dark field with the faintest vignette — screens glow against it */
+	background-image: radial-gradient(120% 90% at 50% 20%, #1B1710, var(--surface) 55%, #100D09);
+	background-attachment: fixed;
+}
+
+::selection {
+	background: var(--phosphor-amber);
+	color: var(--on-primary);
+}
+
+h1, h2, h3, h4 {
+	font-family: var(--font-display);
+	color: var(--primary);
+	text-wrap: balance;
+	text-shadow: var(--bloom);
+	margin: 0 0 var(--space-md);
+}
+
+h1, h2 {
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+p {
+	text-wrap: pretty;
+}
+
+a {
+	color: var(--link);
+	text-decoration: underline;
+}
+
+a:focus-visible,
+.btn:focus-visible,
+.theme-switcher select:focus-visible {
+	outline: 2px solid var(--primary);
+	outline-offset: 3px;
+}
+
+/* ===== Skip link focus state ===== */
+.skip-link:focus {
+	padding: var(--space-sm) var(--space-lg);
+	background: var(--surface-solid);
+	border: 1px solid var(--primary);
+	color: var(--primary);
+	font-family: var(--font-display);
+	font-size: 12px;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	text-decoration: none;
+	text-shadow: var(--bloom);
+	border-radius: var(--radius-sm);
+}
+
+/* ===== Section headings & kickers ===== */
+.section-title {
+	margin-bottom: var(--space-xl);
+}
+
+/* Engraved label plate */
+.section-kicker {
+	display: flex;
+	width: fit-content;
+	margin: 0 auto var(--space-sm);
+	padding: 6px var(--space-md);
+	font-size: 12px;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--secondary);
+	text-shadow: none;
+	background: transparent;
+	border: 1px solid var(--plate-border);
+	border-radius: var(--radius-sm);
+	box-shadow: var(--bezel-inset);
+}
+
+/* ===== Nav: bolted status rail ===== */
+#nav {
+	padding: var(--space-sm) var(--space-md);
+	background: var(--surface-glass);
+	border: 1px solid var(--seam);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--bezel-inset);
+}
+
+#nav a {
+	font-family: var(--font-display);
+	font-size: 12px;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	text-decoration: none;
+	color: var(--secondary);
+	padding: var(--space-sm) var(--space-md);
+	border-radius: var(--radius-sm);
+	transition: color 80ms steps(2, end);
+}
+
+#nav a:hover {
+	color: var(--primary);
+	text-shadow: var(--bloom);
+}
+
+/* ===== Theme switcher (hardware plate, top right) ===== */
+.theme-switcher {
+	padding: var(--space-sm) var(--space-md);
+	background: linear-gradient(180deg, var(--key-top), var(--key-base));
+	border: 1px solid var(--plate-border);
+	border-radius: var(--radius-sm);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 0 var(--key-throw);
+}
+
+.theme-switcher select {
+	font-family: var(--font-display);
+	font-size: 12px;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--primary);
+	text-shadow: var(--bloom);
+	background: transparent;
+	border: 0;
+	cursor: pointer;
+}
+
+/* ===== Hero ===== */
+
+/* Faint amber bloom behind the hero panel — the screen's glow against the dark */
+#hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(55% 45% at 50% 38%, rgba(255, 176, 0, 0.08), transparent 70%);
+	pointer-events: none;
+}
+
+/* Portrait display case: recessed well set into the chassis */
+.portrait-frame {
+	width: 160px;
+	height: 160px;
+	background: var(--well);
+	border: 1px solid var(--seam);
+	border-radius: var(--radius-sm);
+	box-shadow: var(--bezel-inset);
+}
+
+.portrait-frame img {
+	filter: saturate(0.7) contrast(1.05);
+}
+
+.hero-panel {
+	padding: var(--space-xl);
+	background-color: var(--surface-glass);
+	background-image: var(--scanlines);
+	border: 1px solid var(--seam);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--bezel-inset);
+}
+
+.hero-title {
+	text-transform: uppercase;
+	text-shadow: var(--bloom);
+}
+
+/* Blinking block cursor — the signature motion of the used future */
+.hero-title::after {
+	content: "";
+	display: inline-block;
+	width: 0.55em;
+	height: 0.9em;
+	margin-left: 0.2em;
+	background: var(--primary);
+	box-shadow: var(--bloom);
+	vertical-align: baseline;
+	animation: cursor-blink 1s steps(1, end) infinite;
+}
+
+@keyframes cursor-blink {
+	0%, 54% {
+		opacity: 1;
+	}
+
+	55%, 100% {
+		opacity: 0;
+	}
+}
+
+/* Prompt prefix: the operator is already at the console */
+.hero-caption {
+	font-size: 18px;
+	color: var(--secondary);
+	margin-bottom: var(--space-lg);
+}
+
+.hero-caption::before {
+	content: "> ";
+	color: var(--primary);
+	text-shadow: var(--bloom);
+}
+
+/* ===== Buttons: matte keycaps with deep travel ===== */
+.btn {
+	font-family: var(--font-display);
+	font-size: 12px;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	background: linear-gradient(180deg, var(--key-top), var(--key-base));
+	border: 1px solid var(--plate-border);
+	border-radius: var(--radius-sm);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 3px 0 var(--key-throw);
+	color: var(--primary);
+	text-shadow: var(--bloom);
+	transition: color 80ms steps(2, end), transform 80ms steps(2, end), box-shadow 80ms steps(2, end);
+}
+
+.btn:hover {
+	color: var(--primary-hover);
+}
+
+.btn:active {
+	transform: translateY(2px);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 0 var(--key-throw);
+}
+
+.btn-glass {
+	color: var(--secondary);
+	text-shadow: none;
+}
+
+.btn-glass:hover {
+	color: var(--ink);
+}
+
+.btn-neon {
+	color: var(--phosphor-green);
+}
+
+.btn-neon:hover {
+	color: var(--phosphor-green);
+	text-shadow: var(--bloom-green);
+}
+
+.btn-neon:active {
+	text-shadow: var(--bloom-green);
+}
+
+.scroll-prompt {
+	color: var(--secondary);
+	padding: var(--space-sm);
+}
+
+.scroll-prompt:hover {
+	color: var(--primary);
+	text-shadow: var(--bloom);
+}
+
+/* ===== Cards: bezel panels with seam borders ===== */
+.card {
+	background-color: var(--surface-glass);
+	background-image: var(--scanlines);
+	border: 1px solid var(--seam);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--bezel-inset);
+	padding: var(--space-lg);
+}
+
+.card h3 {
+	color: var(--primary);
+	text-shadow: var(--bloom);
+	margin-bottom: var(--space-sm);
+}
+
+.card h4 {
+	font-size: 12px;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--secondary);
+	text-shadow: none;
+	margin-bottom: var(--space-sm);
+}
+
+.card p {
+	color: var(--ink);
+}
+
+.card p:last-child {
+	margin-bottom: 0;
+}
+
+/* Engraved metadata line */
+.card-meta {
+	font-size: 12px;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--secondary);
+	text-shadow: none;
+	margin-bottom: var(--space-md);
+}
+
+.card a:hover {
+	text-shadow: var(--bloom);
+}
+
+/* ===== Chips: engraved label plates ===== */
+.chips li {
+	font-size: 12px;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--secondary);
+	background: transparent;
+	border: 1px solid var(--plate-border);
+	border-radius: var(--radius-sm);
+	box-shadow: var(--bezel-inset);
+	padding: var(--space-sm) var(--space-md);
+}
+
+/* ===== Project screenshots: recessed bezels ===== */
+.screenshot {
+	border: 1px solid var(--seam);
+	border-radius: var(--radius-sm);
+	box-shadow: var(--bezel-inset);
+}
+
+/* ===== Badges: indicator lamps ===== */
+.badge {
+	font-size: 12px;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	border-radius: var(--radius-sm);
+	padding: var(--space-xs) 12px;
+	gap: var(--space-sm);
+}
+
+.badge::before {
+	content: "";
+	flex: none;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.badge-new {
+	color: var(--phosphor-green);
+	border: 1px solid var(--phosphor-green);
+	text-shadow: var(--bloom-green);
+}
+
+.badge-new::before {
+	box-shadow: var(--bloom-green);
+}
+
+.badge-archived {
+	color: var(--secondary);
+	border: 1px solid var(--plate-border);
+	text-shadow: none;
+}
+
+/* ===== Footer: faint bloom under the links ===== */
+#links::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(70% 60% at 50% 100%, rgba(255, 176, 0, 0.06), transparent 70%);
+	pointer-events: none;
+}
+
+.link-card {
+	background: linear-gradient(180deg, var(--key-top), var(--key-base));
+	border: 1px solid var(--plate-border);
+	border-radius: var(--radius-sm);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 0 var(--key-throw);
+	font-family: var(--font-display);
+	font-size: 14px;
+	letter-spacing: 0.08em;
+	color: var(--secondary);
+	text-decoration: none;
+	transition: color 80ms steps(2, end);
+}
+
+.link-card:hover {
+	color: var(--primary);
+	text-shadow: var(--bloom);
+}
+
+.link-card svg {
+	stroke: var(--secondary);
+}
+
+.link-card:hover svg {
+	stroke: var(--primary);
+}
+
+footer .copyright {
+	color: var(--secondary);
+	font-size: 14px;
+	margin-top: var(--space-xl);
+	margin-bottom: 0;
+}
+
+/* ===== Responsive (theme-level) ===== */
+@media screen and (max-width: 720px) {
+	#nav {
+		gap: 0;
+	}
+
+	#nav a {
+		padding: var(--space-sm);
+		letter-spacing: 0.06em;
+	}
+
+	.hero-panel {
+		padding: var(--space-lg);
+	}
+}
+
+/* ===== Forced Colors Mode: keep bezel boundaries visible ===== */
+@media (forced-colors: active) {
+
+	.card,
+	.link-card,
+	#nav,
+	.hero-panel,
+	.btn,
+	.chips li,
+	.theme-switcher,
+	.section-kicker {
+		border: 1px solid CanvasText;
+	}
+}
+
+/* ===== Reduced motion: cursor freezes, state changes go instant ===== */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.hero-title::after {
+		animation: none;
+	}
+
+	.btn,
+	.link-card,
+	#nav a {
+		transition: none;
+	}
+}

@@ -1,0 +1,508 @@
+/* ============================================================
+   AquaGlitch — visual theme (see themes/AquaGlitch.md)
+   Bright half of Y2K: Frutiger Aero's glossy translucence
+   crossed with Y2K's neon glitch.
+   ============================================================ */
+
+/* ===== Design tokens ===== */
+:root {
+	color-scheme: light;
+	--primary: #005FCC;
+	--primary-hover: #004A9E;
+	--on-primary: #FFFFFF;
+	--secondary: #44586C;
+	--link: #0070A8;
+	--ink: #0A1B2E;
+	--surface: #F2F9FF;
+	--surface-glass: rgba(255, 255, 255, 0.65);
+	--surface-solid: #FFFFFF;
+	--neon-cyan: #00E5FF;
+	--neon-magenta: #FF3EC8;
+	--neon-lime: #B4FF2E;
+	--neon-violet: #5B3DF5;
+	--font-display: "Space Grotesk", system-ui, sans-serif;
+	--font-body: "Inter", system-ui, sans-serif;
+	--radius-sm: 8px;
+	--radius-md: 12px;
+	--radius-lg: 20px;
+	--radius-xl: 28px;
+	--radius-full: 9999px;
+	--space-xs: 4px;
+	--space-sm: 8px;
+	--space-md: 16px;
+	--space-lg: 24px;
+	--space-xl: 40px;
+	--space-xxl: 64px;
+	--content-max: 1120px;
+	--glass-shadow: 0 12px 32px rgba(0, 95, 204, 0.12);
+	--glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+	--in-oklab: ;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+	:root {
+		--in-oklab: in oklab;
+	}
+}
+
+/* ===== Base: bright, plastic, luminous ===== */
+body {
+	font-family: var(--font-body);
+	color: var(--ink);
+	background-color: var(--surface);
+	/* Icy gradient canvas: bold dot grid, cyan-to-magenta sheen, saturated sky wash */
+	background-image:
+		radial-gradient(circle, rgba(0, 95, 204, 0.1) 1px, transparent calc(1px + 1px)),
+		linear-gradient(115deg, rgba(0, 229, 255, 0.12), transparent 32%, transparent 68%, rgba(255, 62, 200, 0.08)),
+		linear-gradient(var(--in-oklab), #DCEFFF, var(--surface) 40%, #DEF2FF);
+	background-size: 24px 24px, 100% 100%, 100% 100%;
+	background-attachment: fixed, fixed, fixed;
+}
+
+h1, h2, h3, h4 {
+	font-family: var(--font-display);
+	font-size-adjust: from-font;
+	color: var(--ink);
+	margin: 0 0 var(--space-md);
+	text-wrap: balance;
+}
+
+p {
+	text-wrap: pretty;
+}
+
+a {
+	color: var(--link);
+}
+
+a:focus-visible,
+.btn:focus-visible {
+	outline: 3px solid var(--primary);
+	outline-offset: 3px;
+	border-radius: var(--radius-sm);
+}
+
+/* ===== Skip link focus state ===== */
+.skip-link:focus {
+	padding: var(--space-sm) var(--space-lg);
+	background: var(--primary);
+	color: var(--on-primary);
+	font-family: var(--font-display);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	text-decoration: none;
+	border-radius: var(--radius-full);
+}
+
+/* ===== Section headings & kickers ===== */
+.section-title {
+	font-family: var(--font-display);
+	font-size: 32px;
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+	transition: text-shadow 240ms ease-in-out;
+}
+
+/* Chromatic split on section titles — hover-triggered, never looping */
+.section-title:hover {
+	text-shadow: -2px 0 rgba(255, 62, 200, 0.55), 2px 0 rgba(0, 229, 255, 0.55);
+}
+
+.section-kicker {
+	display: flex;
+	width: fit-content;
+	margin: 0 auto var(--space-sm);
+	padding: 6px var(--space-md);
+	font-family: var(--font-display);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--link);
+	background: var(--surface-glass);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	border: 1px solid rgba(0, 229, 255, 0.5);
+	border-radius: var(--radius-full);
+	box-shadow: var(--glass-rim), 0 0 12px rgba(0, 229, 255, 0.25);
+}
+
+/* ===== Nav: floating glass pill ===== */
+#nav {
+	padding: var(--space-sm) var(--space-md);
+	background: var(--surface-glass);
+	-webkit-backdrop-filter: blur(16px);
+	backdrop-filter: blur(16px);
+	border: 1px solid rgba(0, 229, 255, 0.45);
+	border-radius: var(--radius-full);
+	box-shadow: var(--glass-rim), var(--glass-shadow), 0 0 14px rgba(0, 229, 255, 0.2);
+}
+
+#nav a {
+	font-family: var(--font-display);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	text-decoration: none;
+	color: var(--ink);
+	padding: var(--space-sm) var(--space-md);
+	border-radius: var(--radius-full);
+	transition: background-color 120ms ease-out;
+}
+
+#nav a:hover {
+	background: rgba(0, 229, 255, 0.18);
+	text-shadow: -1px 0 rgba(255, 62, 200, 0.5), 1px 0 rgba(0, 229, 255, 0.5);
+}
+
+/* ===== Theme switcher (glass pill, top right) ===== */
+.theme-switcher {
+	padding: var(--space-sm) var(--space-md);
+	background: var(--surface-glass);
+	-webkit-backdrop-filter: blur(16px);
+	backdrop-filter: blur(16px);
+	border: 1px solid rgba(0, 229, 255, 0.45);
+	border-radius: var(--radius-full);
+	box-shadow: var(--glass-rim), var(--glass-shadow), 0 0 14px rgba(0, 229, 255, 0.2);
+}
+
+.theme-switcher select {
+	font-family: var(--font-display);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--ink);
+	background: transparent;
+	border: 0;
+	cursor: pointer;
+}
+
+.theme-switcher select:focus-visible {
+	outline: 3px solid var(--primary);
+	outline-offset: 2px;
+	border-radius: var(--radius-sm);
+}
+
+/* ===== Hero ===== */
+
+/* Aqua bloom behind the hero panel — the one glow on this screen */
+#hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(55% 45% at 50% 38%, rgba(0, 229, 255, 0.18), transparent 70%);
+	pointer-events: none;
+}
+
+/* Portrait display case: glossy plastic frame floating over the bloom */
+.portrait-frame {
+	width: 160px;
+	height: 160px;
+	background: linear-gradient(var(--in-oklab), rgba(255, 255, 255, 0.9), rgba(234, 246, 255, 0.6));
+	border: 1px solid rgba(255, 255, 255, 0.9);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--glass-rim), var(--glass-shadow);
+}
+
+.hero-panel {
+	padding: var(--space-xl);
+	background: var(--surface-glass);
+	-webkit-backdrop-filter: blur(16px);
+	backdrop-filter: blur(16px);
+	border: 1px solid rgba(0, 229, 255, 0.4);
+	border-radius: var(--radius-xl);
+	box-shadow: var(--glass-rim), var(--glass-shadow), 0 0 36px rgba(0, 229, 255, 0.22);
+}
+
+.hero-title {
+	font-family: var(--font-display);
+	font-size: clamp(40px, 8vw, 72px);
+	font-weight: 700;
+	line-height: 1.05;
+	letter-spacing: -0.03em;
+}
+
+/* Chromatic glitch — display type only, hover-triggered, never looping */
+.hero-title::before,
+.hero-title::after {
+	content: attr(data-text);
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 240ms ease-in-out, transform 240ms ease-in-out;
+}
+
+.hero-title::before {
+	color: var(--neon-cyan);
+}
+
+.hero-title::after {
+	color: var(--neon-magenta);
+}
+
+.hero-title:hover::before {
+	opacity: 0.6;
+	transform: translate(-2px, -1px);
+}
+
+.hero-title:hover::after {
+	opacity: 0.5;
+	transform: translate(2px, 1px);
+}
+
+.hero-caption {
+	font-family: var(--font-body);
+	font-size: 18px;
+	font-weight: 400;
+	color: var(--secondary);
+	margin-bottom: var(--space-lg);
+}
+
+/* ===== Buttons: all pills ===== */
+.btn {
+	font-family: var(--font-display);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	border-radius: var(--radius-full);
+	border: 1px solid transparent;
+	transition: background-color 120ms ease-out, box-shadow 240ms ease-in-out;
+}
+
+.btn-primary {
+	background: var(--primary);
+	color: var(--on-primary);
+}
+
+.btn-primary:hover {
+	background: var(--primary-hover);
+	box-shadow: 0 0 16px rgba(0, 95, 204, 0.45);
+}
+
+.btn-glass {
+	background: var(--surface-glass);
+	color: var(--ink);
+	border-color: rgba(0, 95, 204, 0.45);
+	box-shadow: var(--glass-rim);
+}
+
+.btn-glass:hover {
+	background: rgba(255, 255, 255, 0.85);
+}
+
+.btn-neon {
+	background: var(--neon-violet);
+	color: #FFFFFF;
+}
+
+.btn-neon:hover {
+	box-shadow: 0 0 16px rgba(91, 61, 245, 0.45);
+}
+
+.scroll-prompt {
+	color: var(--primary);
+	border-radius: var(--radius-full);
+	padding: var(--space-sm);
+}
+
+/* ===== Cards: glass with a light rim ===== */
+.card {
+	background: var(--surface-glass);
+	-webkit-backdrop-filter: blur(16px);
+	backdrop-filter: blur(16px);
+	border: 1px solid rgba(0, 229, 255, 0.35);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--glass-rim);
+	padding: var(--space-lg);
+	transition: border-color 240ms ease-in-out, box-shadow 240ms ease-in-out;
+}
+
+/* Chromatic split shadows on card hover — the glitch reads through the hardware */
+.card:hover {
+	border-color: rgba(0, 229, 255, 0.65);
+	box-shadow: var(--glass-rim), -3px 0 14px rgba(0, 229, 255, 0.28), 3px 0 14px rgba(255, 62, 200, 0.28);
+}
+
+.card h3 {
+	font-family: var(--font-display);
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.25;
+	margin-bottom: var(--space-sm);
+}
+
+.card h4 {
+	font-family: var(--font-display);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--secondary);
+	margin-bottom: var(--space-sm);
+}
+
+.card p {
+	color: var(--ink);
+}
+
+.card p:last-child {
+	margin-bottom: 0;
+}
+
+.card-meta {
+	font-family: var(--font-display);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--link);
+	margin-bottom: var(--space-md);
+}
+
+/* ===== Chips: uppercase micro-labels ===== */
+.chips li {
+	font-family: var(--font-display);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--secondary);
+	background: var(--surface-glass);
+	border: 1px solid rgba(255, 255, 255, 0.9);
+	border-radius: var(--radius-full);
+	padding: var(--space-sm) var(--space-md);
+}
+
+/* ===== Project screenshots: glossy framed media ===== */
+.screenshot {
+	border: 1px solid rgba(255, 255, 255, 0.9);
+	border-radius: var(--radius-md);
+	box-shadow: var(--glass-shadow);
+}
+
+/* ===== Badges: neon status pills ===== */
+.badge {
+	font-family: var(--font-display);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--ink);
+	border-radius: var(--radius-full);
+	padding: var(--space-xs) 12px;
+}
+
+.badge-new {
+	background: var(--neon-lime);
+	box-shadow: 0 0 14px rgba(180, 255, 46, 0.55);
+}
+
+.badge-archived {
+	background: var(--neon-magenta);
+	box-shadow: 0 0 14px rgba(255, 62, 200, 0.55);
+}
+
+/* ===== Footer: aqua bloom behind the links ===== */
+#links::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(70% 60% at 50% 100%, rgba(0, 229, 255, 0.14), transparent 70%);
+	pointer-events: none;
+}
+
+.link-card {
+	background: var(--surface-glass);
+	-webkit-backdrop-filter: blur(16px);
+	backdrop-filter: blur(16px);
+	border: 1px solid rgba(255, 255, 255, 0.9);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--glass-rim);
+	font-family: var(--font-display);
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--ink);
+	text-decoration: none;
+	transition: background-color 120ms ease-out, box-shadow 240ms ease-in-out;
+}
+
+.link-card:hover {
+	background: rgba(255, 255, 255, 0.85);
+	box-shadow: var(--glass-rim), -2px 0 12px rgba(0, 229, 255, 0.45), 2px 0 12px rgba(255, 62, 200, 0.35);
+}
+
+.link-card svg {
+	stroke: var(--primary);
+}
+
+footer .copyright {
+	color: var(--secondary);
+	font-size: 14px;
+	margin-top: var(--space-xl);
+	margin-bottom: 0;
+}
+
+/* ===== Responsive (theme-level) ===== */
+@media screen and (max-width: 720px) {
+	#nav {
+		gap: 0;
+	}
+
+	#nav a {
+		padding: var(--space-sm);
+		letter-spacing: 0.06em;
+	}
+
+	.hero-panel {
+		padding: var(--space-lg);
+	}
+}
+
+/* ===== Forced Colors Mode: keep glass boundaries visible ===== */
+@media (forced-colors: active) {
+
+	.card,
+	.link-card,
+	#nav,
+	.hero-panel,
+	.btn-glass,
+	.chips li,
+	.theme-switcher {
+		border: 1px solid CanvasText;
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+
+	.btn-primary {
+		border: 1px solid ButtonText;
+	}
+}
+
+/* ===== Reduced motion: no glitch, no glow motion ===== */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.btn,
+	.link-card,
+	#nav a,
+	.section-title,
+	.card,
+	.hero-title::before,
+	.hero-title::after {
+		transition: none;
+	}
+
+	.hero-title:hover::before,
+	.hero-title:hover::after {
+		opacity: 0;
+	}
+}

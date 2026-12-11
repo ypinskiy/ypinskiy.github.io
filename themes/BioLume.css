@@ -1,0 +1,489 @@
+/* ============================================================
+   BioLume — visual theme (see themes/BioLume.md)
+   Biopunk: the body as the frontier. Grown rather than hacked —
+   humid darks, bioluminescent greens, wet membranes, arterial reds.
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+/* ===== Design tokens ===== */
+:root {
+	color-scheme: dark;
+	--primary: #45E08A;
+	--primary-hover: #6BEBA4;
+	--on-primary: #071009;
+	--secondary: #7E9678;
+	--link: #45E08A;
+	--ink: #DCE8D5;
+	--surface: #0C1310;
+	--surface-glass: rgba(20, 32, 24, 0.78);
+	--surface-solid: #16241C;
+	--bio-green: #45E08A;
+	--bio-amber: #D9B44A;
+	--bio-red: #D64545;
+	--membrane: #22301F;
+	--clot: #3A1D1D;
+	--font-display: "Chakra Petch", system-ui, sans-serif;
+	--font-body: "IBM Plex Sans", system-ui, sans-serif;
+	--radius-sm: 10px;
+	--radius-md: 14px;
+	--radius-lg: 22px;
+	--radius-xl: 30px;
+	--radius-full: 9999px;
+	--space-xs: 4px;
+	--space-sm: 8px;
+	--space-md: 16px;
+	--space-lg: 24px;
+	--space-xl: 40px;
+	--space-xxl: 64px;
+	--content-max: 1120px;
+	--membrane-rim: 1px solid rgba(69, 224, 138, 0.22);
+	--membrane-glow: inset 0 0 24px rgba(69, 224, 138, 0.06);
+	--sheen: linear-gradient(180deg, rgba(220, 232, 213, 0.14), rgba(220, 232, 213, 0) 38%);
+	--emit: 0 0 24px rgba(69, 224, 138, 0.45);
+	--type-glow: 0 0 12px rgba(69, 224, 138, 0.35);
+}
+
+/* ===== Base: humid dark, light from within ===== */
+body {
+	font-family: var(--font-body);
+	color: var(--ink);
+	background-color: var(--surface);
+	/* Faint organic blooms — mold green high, amber mid, clot red low — vignetted to black */
+	background-image:
+		radial-gradient(60% 40% at 30% 8%, rgba(69, 224, 138, 0.07), transparent 70%),
+		radial-gradient(50% 35% at 78% 45%, rgba(217, 180, 74, 0.05), transparent 70%),
+		radial-gradient(70% 50% at 50% 105%, rgba(214, 69, 69, 0.07), transparent 70%),
+		radial-gradient(140% 110% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.5));
+	background-attachment: fixed;
+}
+
+::selection {
+	background: var(--bio-green);
+	color: var(--on-primary);
+}
+
+h1, h2, h3, h4 {
+	font-family: var(--font-display);
+	color: var(--ink);
+	text-wrap: balance;
+	margin: 0 0 var(--space-md);
+}
+
+h1, h2 {
+	text-shadow: var(--type-glow);
+}
+
+p {
+	text-wrap: pretty;
+}
+
+a {
+	color: var(--link);
+	text-shadow: 0 0 8px rgba(69, 224, 138, 0.25);
+	transition: color 200ms cubic-bezier(0.3, 0.7, 0.4, 1), text-shadow 200ms cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+a:hover {
+	color: var(--primary-hover);
+	text-shadow: var(--type-glow);
+}
+
+a:focus-visible,
+.btn:focus-visible,
+.theme-switcher select:focus-visible {
+	outline: 2px solid var(--primary);
+	outline-offset: 3px;
+}
+
+/* ===== Skip link focus state ===== */
+.skip-link:focus {
+	padding: var(--space-sm) var(--space-lg);
+	background: var(--primary);
+	color: var(--on-primary);
+	font-family: var(--font-display);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	text-decoration: none;
+	border-radius: var(--radius-full);
+	box-shadow: var(--emit);
+}
+
+/* ===== Section headings & kickers: biohazard stencil on a culture plate ===== */
+.section-title {
+	margin-bottom: var(--space-xl);
+}
+
+.section-kicker {
+	display: flex;
+	width: fit-content;
+	margin: 0 auto var(--space-sm);
+	padding: 6px var(--space-md);
+	font-family: var(--font-display);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--secondary);
+	background: var(--surface-glass);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	border: 1px solid rgba(126, 150, 120, 0.45);
+	border-radius: var(--radius-full);
+}
+
+/* ===== Nav: floating membrane pill ===== */
+#nav {
+	padding: var(--space-sm) var(--space-md);
+	background: var(--surface-glass);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	border: var(--membrane-rim);
+	border-radius: var(--radius-full);
+	box-shadow: var(--membrane-glow), 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+#nav a {
+	font-family: var(--font-display);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	text-decoration: none;
+	color: var(--secondary);
+	padding: var(--space-sm) var(--space-md);
+	border-radius: var(--radius-full);
+	text-shadow: none;
+	transition: color 200ms cubic-bezier(0.3, 0.7, 0.4, 1), text-shadow 200ms cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+#nav a:hover {
+	color: var(--primary);
+	text-shadow: var(--type-glow);
+}
+
+/* ===== Theme switcher: membrane capsule, top right ===== */
+.theme-switcher {
+	padding: var(--space-sm) var(--space-md);
+	background: var(--surface-glass);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	border: var(--membrane-rim);
+	border-radius: var(--radius-full);
+	box-shadow: var(--membrane-glow), 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+.theme-switcher select {
+	font-family: var(--font-display);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--ink);
+	background: transparent;
+	border: 0;
+	cursor: pointer;
+}
+
+/* ===== Hero ===== */
+
+/* The pulse: the culture bloom slowly breathes — the signature motion */
+#hero::before {
+	content: "";
+	position: absolute;
+	inset: -10%;
+	background: radial-gradient(50% 42% at 50% 40%, rgba(69, 224, 138, 0.14), transparent 70%);
+	pointer-events: none;
+	animation: pulse-breathe 6s ease-in-out infinite;
+}
+
+@keyframes pulse-breathe {
+	0%, 100% {
+		opacity: 0.5;
+		transform: scale(1);
+	}
+
+	50% {
+		opacity: 1;
+		transform: scale(1.07);
+	}
+}
+
+/* Specimen jar: set into the tissue */
+.portrait-frame {
+	width: 160px;
+	height: 160px;
+	background: var(--membrane);
+	border: var(--membrane-rim);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--membrane-glow), inset 0 0 32px rgba(0, 0, 0, 0.5);
+}
+
+.hero-panel {
+	padding: var(--space-xl);
+	background-color: var(--surface-glass);
+	background-image: var(--sheen);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	border: var(--membrane-rim);
+	border-radius: var(--radius-xl);
+	box-shadow: var(--membrane-glow), 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.hero-caption {
+	font-size: 18px;
+	color: var(--secondary);
+	margin-bottom: var(--space-lg);
+}
+
+/* ===== Buttons: capsules with a wet sheen ===== */
+.btn {
+	font-family: var(--font-display);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	border-radius: var(--radius-full);
+	border: 1px solid transparent;
+	transition: background-color 200ms cubic-bezier(0.3, 0.7, 0.4, 1), box-shadow 200ms cubic-bezier(0.3, 0.7, 0.4, 1), color 200ms cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.btn-primary {
+	background-image: var(--sheen);
+	background-color: var(--primary);
+	color: var(--on-primary);
+}
+
+.btn-primary:hover {
+	background-color: var(--primary-hover);
+	box-shadow: var(--emit);
+}
+
+.btn-glass {
+	background: var(--surface-glass);
+	color: var(--ink);
+	border-color: rgba(69, 224, 138, 0.35);
+}
+
+.btn-glass:hover {
+	border-color: rgba(69, 224, 138, 0.7);
+	box-shadow: 0 0 16px rgba(69, 224, 138, 0.25);
+}
+
+/* Jaundiced amber: the culture-tank light, one per view */
+.btn-neon {
+	background: var(--bio-amber);
+	color: var(--on-primary);
+}
+
+.btn-neon:hover {
+	background: #E4C463;
+	box-shadow: 0 0 24px rgba(217, 180, 74, 0.45);
+}
+
+.scroll-prompt {
+	color: var(--secondary);
+	border-radius: var(--radius-full);
+	padding: var(--space-sm);
+	transition: color 200ms cubic-bezier(0.3, 0.7, 0.4, 1), text-shadow 200ms cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.scroll-prompt:hover {
+	color: var(--primary);
+	text-shadow: var(--type-glow);
+}
+
+/* ===== Cards: membranes over machinery ===== */
+.card {
+	background-color: var(--surface-glass);
+	background-image: var(--sheen);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	border: var(--membrane-rim);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--membrane-glow), 0 8px 32px rgba(0, 0, 0, 0.4);
+	padding: var(--space-lg);
+}
+
+.card h3 {
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.25;
+	margin-bottom: var(--space-sm);
+}
+
+.card h4 {
+	font-family: var(--font-display);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--secondary);
+	margin-bottom: var(--space-sm);
+}
+
+.card p {
+	color: var(--ink);
+}
+
+.card p:last-child {
+	margin-bottom: 0;
+}
+
+.card-meta {
+	font-family: var(--font-display);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--secondary);
+	margin-bottom: var(--space-md);
+}
+
+/* ===== Chips: capsule outlines in mold grey ===== */
+.chips li {
+	font-family: var(--font-display);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--secondary);
+	background: transparent;
+	border: 1px solid rgba(126, 150, 120, 0.45);
+	border-radius: var(--radius-full);
+	padding: var(--space-sm) var(--space-md);
+}
+
+/* ===== Project screenshots: specimens under glass ===== */
+.screenshot {
+	border: var(--membrane-rim);
+	border-radius: var(--radius-md);
+	box-shadow: var(--membrane-glow), 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* ===== Badges: status cultures ===== */
+.badge {
+	font-family: var(--font-display);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	border-radius: var(--radius-full);
+	padding: var(--space-xs) 12px;
+}
+
+.badge-new {
+	background: var(--bio-green);
+	color: var(--on-primary);
+	box-shadow: 0 0 14px rgba(69, 224, 138, 0.45);
+}
+
+.badge-archived {
+	background: var(--bio-red);
+	color: #FFFFFF;
+	box-shadow: 0 0 14px rgba(214, 69, 69, 0.4);
+}
+
+/* ===== Footer: the clot rises ===== */
+#links::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(70% 60% at 50% 100%, rgba(214, 69, 69, 0.08), transparent 70%);
+	pointer-events: none;
+}
+
+.link-card {
+	background: var(--surface-glass);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	border: 1px solid rgba(126, 150, 120, 0.45);
+	border-radius: var(--radius-lg);
+	font-family: var(--font-display);
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--ink);
+	text-decoration: none;
+	transition: border-color 200ms cubic-bezier(0.3, 0.7, 0.4, 1), box-shadow 200ms cubic-bezier(0.3, 0.7, 0.4, 1), color 200ms cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.link-card:hover {
+	border-color: rgba(69, 224, 138, 0.7);
+	color: var(--primary);
+	box-shadow: var(--membrane-glow), 0 0 20px rgba(69, 224, 138, 0.25);
+}
+
+.link-card svg {
+	stroke: var(--secondary);
+	transition: stroke 200ms cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.link-card:hover svg {
+	stroke: var(--primary);
+}
+
+footer .copyright {
+	color: var(--secondary);
+	font-size: 14px;
+	margin-top: var(--space-xl);
+	margin-bottom: 0;
+}
+
+/* ===== Responsive (theme-level) ===== */
+@media screen and (max-width: 720px) {
+	#nav {
+		gap: 0;
+	}
+
+	#nav a {
+		padding: var(--space-sm);
+		letter-spacing: 0.06em;
+	}
+
+	.hero-panel {
+		padding: var(--space-lg);
+	}
+}
+
+/* ===== Forced Colors Mode: keep membrane boundaries visible ===== */
+@media (forced-colors: active) {
+
+	.card,
+	.link-card,
+	#nav,
+	.hero-panel,
+	.btn-glass,
+	.chips li,
+	.theme-switcher,
+	.section-kicker {
+		border: 1px solid CanvasText;
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+
+	.btn-primary {
+		border: 1px solid ButtonText;
+	}
+}
+
+/* ===== Reduced motion: the culture holds still ===== */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	#hero::before {
+		animation: none;
+		opacity: 0.7;
+	}
+
+	.btn,
+	.link-card,
+	#nav a,
+	a,
+	.scroll-prompt,
+	.link-card svg {
+		transition: none;
+	}
+}
