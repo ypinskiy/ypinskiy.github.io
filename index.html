@@ -3,9 +3,37 @@
 
 <head>
 	<meta charset="utf-8">
-	<meta name="description" content="A resume site for Yevgeniy Pinskiy, the junior front end developer that you need">
+	<meta name="description" content="Resume and portfolio of Yevgeniy Pinskiy, a full-stack developer in Brooklyn — Vue.js, Node.js, and the plumbing between them.">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Yevgeniy Pinskiy</title>
+	<title>Yevgeniy Pinskiy — Full-Stack Developer | Brooklyn, NY</title>
+
+	<!-- Open Graph / Twitter -->
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Yevgeniy Pinskiy — Full-Stack Developer">
+	<meta property="og:description" content="Vue.js, Node.js, and the plumbing between them. Brooklyn, NY.">
+	<meta property="og:url" content="https://www.ypinskiy.com/">
+	<meta property="og:image" content="https://www.ypinskiy.com/assets/og-card.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Yevgeniy Pinskiy — Full-Stack Developer">
+	<meta name="twitter:description" content="Vue.js, Node.js, and the plumbing between them. Brooklyn, NY.">
+	<meta name="twitter:image" content="https://www.ypinskiy.com/assets/og-card.png">
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "Person",
+		"name": "Yevgeniy Pinskiy",
+		"jobTitle": "Full-Stack Developer",
+		"url": "https://www.ypinskiy.com/",
+		"sameAs": [
+			"https://github.com/ypinskiy/",
+			"https://stackoverflow.com/users/2522121/gpinskiy",
+			"https://www.linkedin.com/in/yevgeniy-pinskiy-69aa8976/",
+			"https://codepen.io/ypinskiy/"
+		]
+	}
+	</script>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -158,15 +186,22 @@
 		}
 
 		.section-kicker {
-			display: block;
-			text-align: center;
+			display: flex;
+			width: fit-content;
+			margin: 0 auto var(--space-sm);
+			padding: 6px var(--space-md);
 			font-family: var(--font-display);
 			font-size: 12px;
 			font-weight: 600;
 			letter-spacing: 0.12em;
 			text-transform: uppercase;
 			color: var(--link);
-			margin-bottom: var(--space-sm);
+			background: var(--surface-glass);
+			-webkit-backdrop-filter: blur(8px);
+			backdrop-filter: blur(8px);
+			border: 1px solid rgba(255, 255, 255, 0.9);
+			border-radius: var(--radius-full);
+			box-shadow: var(--glass-rim);
 		}
 
 		/* ===== Nav: floating glass pill ===== */
@@ -213,6 +248,36 @@
 			position: relative;
 			overflow: hidden;
 			text-align: center;
+		}
+
+		/* Aqua bloom behind the hero panel — the one glow on this screen */
+		#hero::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background: radial-gradient(55% 45% at 50% 38%, rgba(0, 229, 255, 0.18), transparent 70%);
+			pointer-events: none;
+		}
+
+		/* Portrait display case: glossy plastic frame floating over the bloom */
+		.portrait-frame {
+			width: 160px;
+			height: 160px;
+			margin: 0 auto var(--space-lg);
+			display: grid;
+			place-items: center;
+			overflow: hidden;
+			background: linear-gradient(var(--in-oklab), rgba(255, 255, 255, 0.9), rgba(234, 246, 255, 0.6));
+			border: 1px solid rgba(255, 255, 255, 0.9);
+			border-radius: var(--radius-lg);
+			box-shadow: var(--glass-rim), var(--glass-shadow);
+		}
+
+		.portrait-frame img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
 		}
 
 		.hero-panel {
@@ -312,12 +377,21 @@
 		.btn-glass {
 			background: var(--surface-glass);
 			color: var(--ink);
-			border-color: rgba(255, 255, 255, 0.9);
+			border-color: rgba(0, 95, 204, 0.45);
 			box-shadow: var(--glass-rim);
 		}
 
 		.btn-glass:hover {
 			background: rgba(255, 255, 255, 0.85);
+		}
+
+		.btn-neon {
+			background: var(--neon-violet);
+			color: #FFFFFF;
+		}
+
+		.btn-neon:hover {
+			box-shadow: 0 0 16px rgba(91, 61, 245, 0.45);
 		}
 
 		.scroll-prompt {
@@ -409,6 +483,8 @@
 		.screenshot {
 			display: block;
 			width: 100%;
+			max-width: 75%;
+			margin-inline: auto;
 			height: auto;
 			border: 1px solid rgba(255, 255, 255, 0.9);
 			border-radius: var(--radius-md);
@@ -436,6 +512,10 @@
 			background: var(--neon-lime);
 		}
 
+		.badge-archived {
+			background: var(--neon-magenta);
+		}
+
 		.card-title-row {
 			display: flex;
 			align-items: center;
@@ -450,7 +530,21 @@
 
 		/* ===== Footer links ===== */
 		#links {
+			position: relative;
 			padding: var(--space-xxl) 0;
+		}
+
+		/* Aqua bloom rising behind the footer links */
+		#links::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background: radial-gradient(70% 60% at 50% 100%, rgba(0, 229, 255, 0.14), transparent 70%);
+			pointer-events: none;
+		}
+
+		#links > * {
+			position: relative;
 		}
 
 		.links-grid {
@@ -574,11 +668,15 @@
 
 	<header id="hero">
 		<div class="hero-panel container">
+			<div class="portrait-frame">
+				<img src="assets/portrait.webp" alt="Portrait of Yevgeniy Pinskiy" width="480" height="480">
+			</div>
 			<h1 class="hero-title" data-text="Yevgeniy Pinskiy">Yevgeniy Pinskiy</h1>
-			<p class="hero-caption">The developer that you need</p>
+			<p class="hero-caption">Full-stack developer in Brooklyn — Vue.js, Node.js, and the plumbing between them.</p>
 			<div class="hero-actions">
-				<a class="btn btn-primary" href="assets/YevgeniyPinskiyResume.docx" download="YevgeniyPinskiyResume.docx">Download resume</a>
-				<a class="btn btn-glass" href="#about">Find out more</a>
+				<a class="btn btn-primary" href="assets/YevgeniyPinskiyResume.docx" download="YevgeniyPinskiyResume.docx">Resume .docx</a>
+				<a class="btn btn-glass" href="assets/YevgeniyPinskiyResume.pdf" download="YevgeniyPinskiyResume.pdf">Resume .pdf</a>
+				<a class="btn btn-neon" href="mailto:gene@pinskiy.us">Contact me</a>
 			</div>
 		</div>
 		<a class="scroll-prompt" href="#about" aria-label="Scroll to About Me">
@@ -612,7 +710,7 @@
 
 			<article class="card">
 				<h3>Flexible To New Ideas</h3>
-				<p>I love debating and discussing new techniques and features. I thrive on peoples' feedback. Researching runs through my veins. My ideal job would be where I would get a request for a new feature, research the options, develop several prototypes, and then
+				<p>I love debating and discussing new techniques and features. I thrive on people's feedback. Researching runs through my veins. My ideal job would be where I would get a request for a new feature, research the options, develop several prototypes, and then
 					present those plus my research and opinions to the higher-ups.</p>
 			</article>
 
@@ -656,7 +754,7 @@
 					<li>C#</li>
 					<li>Java</li>
 				</ul>
-				<p>My main duties as a junior developer was to maintain and add features to a DSD ("Direct Store Delivery") mobile app for bakery drivers that was on iOS, Android, and Windows Mobile 5.</p>
+				<p>My main duties as a junior developer were to maintain and add features to a DSD ("Direct Store Delivery") mobile app for bakery drivers that was on iOS, Android, and Windows Mobile 5.</p>
 				<p>Maintenance work was just simple bugs that customer would report to us and then assigned to developers to fix. Features that were added could be as simple as a new SQLite DB field or a new screen in the application to show some specific data that that
 					customer wanted to see but could be as complicated as the fingerprint functionality that I added which involved finding a proper library and integrating it.</p>
 				<p>One of the other features I added were a face login feature using facial recognition and a DB of approved drivers' faces. Additionally, I also created a panic button feature in event of a robbery. I left this position to explore the world of front end
@@ -692,8 +790,9 @@
 			<article class="card">
 				<div class="card-title-row">
 					<h3>GBFRaiders</h3>
+					<span class="badge badge-archived">Archived</span>
 				</div>
-				<img class="screenshot" src="assets/gbfraiders-home.png" alt="Screenshot of the GBF Raiders homepage" loading="lazy" width="1278" height="951">
+				<img class="screenshot" src="assets/gbfraiders-home.webp" alt="Screenshot of the GBF Raiders homepage" loading="lazy" width="1278" height="951">
 				<h4>Technologies used</h4>
 				<ul class="chips" role="list">
 					<li>Semantic UI</li>
@@ -708,7 +807,7 @@
 					to subscribe to and find "Raids" (player-made rooms that other players can join). The Twitter stream filters out all the raids that are defined in a JSON file and emits them to Socket.io rooms. Players can then subscribe or unsubscribe from those
 					rooms to control which show up in the site. Selected raids are saved in localstorage to survive refreshes. If the server or socket goes down, the site automatically re-subscribes to those rooms on reconnect. I had several thousand users a day
 					and paid for the DigitalOcean server with donations.</p>
-				<p>The site was hosted at <a href="http://www.gbfraiders.com/">GBFRaiders.com</a> and it's <a href="https://github.com/ypinskiy/GBF-Raiders">GitHub</a> is public. Upon requests from my users, I have made a companion Chrome extension for this site: the
+				<p>The site was hosted at GBFRaiders.com but is no longer live; the code remains public on <a href="https://github.com/ypinskiy/GBF-Raiders">GitHub</a>. Upon requests from my users, I have made a companion Chrome extension for this site: the
 					code is also visible on <a href="https://github.com/ypinskiy/GBF-Raiders-Extension">GitHub</a>.</p>
 			</article>
 
@@ -717,10 +816,25 @@
 					<h3>Video Download Extension</h3>
 					<span class="badge badge-new">New</span>
 				</div>
-				<img class="screenshot" src="assets/vid-downloader.png" alt="Screenshot of the video download extension" loading="lazy" width="545" height="349">
+				<img class="screenshot" src="assets/vid-downloader.webp" alt="Screenshot of the video download extension" loading="lazy" width="545" height="349">
 				<p>A recent project that I worked on was a Chrome extension to help download video and audio from websites. This was mostly an experiment in order to test the capabilities of locally hosted agentic AIs, with my home server hosting an AI model and my
 					phone and laptop running various harnesses. About 80% of the code is written by AI, 20% by me. I feel that I learned a lot about how to make AI more focused and correct for drift through this project.</p>
-				<p>It's <a href="https://github.com/ypinskiy/vid-downloader-extension">GitHub</a> is public.</p>
+				<p>Its <a href="https://github.com/ypinskiy/vid-downloader-extension">GitHub</a> is public.</p>
+			</article>
+
+			<article class="card">
+				<h3>Xbase++ VS Code Extension</h3>
+				<p>A VS Code extension for the Xbase++ language (.prg and .ch files), built entirely from data extracted from the Xbase++ and Advantage Database Server help sets — no compiler and no npm dependencies required. It provides syntax highlighting,
+					semantic completion including user <code>#command</code>/<code>#translate</code> definitions, hover documentation, semantic diagnostics with unused-symbol detection, go-to-definition, rename, a code formatter, and an internal documentation
+					browser that renders the converted help. AI-agent skills are generated from the same sources.</p>
+				<p>The code is public on <a href="https://github.com/ypinskiy/xbasepp-vs-code-extension">GitHub</a>.</p>
+			</article>
+
+			<article class="card">
+				<h3>Auto Refresh Extension</h3>
+				<p>A Manifest V3 Chrome extension that automatically refreshes the current page on a timer, with a live countdown and toolbar badge showing time remaining. Optional cache bypass, random jitter so refreshes don't land on an exact schedule,
+					pausing when the tab is in the background, and stopping when the page changes all keep it from doing more than you asked. The popup follows your browser's light or dark setting.</p>
+				<p>The code is public on <a href="https://github.com/ypinskiy/auto-refresh-extension">GitHub</a>.</p>
 			</article>
 		</section>
 	</main>
