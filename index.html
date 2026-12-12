@@ -239,6 +239,19 @@
 			margin-bottom: var(--space-md);
 		}
 
+		.screenshot-tall {
+			width: auto;
+			max-width: 75%;
+			max-height: 500px;
+		}
+
+		/* Narrower cap on small screens where the 75% width limit doesn't bind */
+		@media screen and (max-width: 860px) {
+			.screenshot-tall {
+				max-height: 320px;
+			}
+		}
+
 		/* ===== Badges: layout only ===== */
 		.badge {
 			display: inline-flex;
@@ -489,9 +502,20 @@
 
 			<article class="card">
 				<h3>Auto Refresh Extension</h3>
+				<img class="screenshot screenshot-tall" src="assets/auto-refresh.webp" alt="Screenshot of the auto refresh extension" loading="lazy" width="512" height="628">
 				<p>A Manifest V3 Chrome extension that automatically refreshes the current page on a timer, with a live countdown and toolbar badge showing time remaining. Optional cache bypass, random jitter so refreshes don't land on an exact schedule,
 					pausing when the tab is in the background, and stopping when the page changes. The popup follows your browser's light or dark setting.</p>
 				<p>The code is public on <a href="https://github.com/ypinskiy/auto-refresh-extension">GitHub</a>.</p>
+			</article>
+
+			<article class="card">
+				<div class="card-title-row">
+					<h3>Browser Toolbox Extension</h3>
+					<span class="badge badge-new">New</span>
+				</div>
+				<img class="screenshot screenshot-tall" src="assets/browser-toolbox.webp" alt="Screenshot of the browser toolbox extension" loading="lazy" width="558" height="1476">
+				<p>A Manifest V3 Chrome extension that packs eight everyday browser utilities into a single side panel. It can save and restore your current window's tabs, view, delete, and export cookies for the current tab, capture a full-page screenshot or PDF, render a printer-friendly version of the page, and run an auto-refresh timer with a forced cache-clearing refresh.</p>
+				<p>The code is public on <a href="https://github.com/ypinskiy/browser-toolbox-extension">GitHub</a>.</p>
 			</article>
 		</section>
 	</main>
