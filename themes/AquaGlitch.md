@@ -221,7 +221,7 @@ Depth comes from **light and translucence**, not darkness. Shadows are tinted bl
 - **Level 1 (Glass panels):** `backdrop-filter: blur(16px)`, `background: rgba(255,255,255,0.65)`, 1px border `rgba(255,255,255,0.9)`, plus an inner top highlight (`inset 0 1px 0 rgba(255,255,255,0.8)`) to simulate a specular rim on plastic.
 - **Level 2 (Elevated cards / popovers):** blur 24px, opacity 0.8, tinted shadow `0 12px 32px rgba(0,95,204,0.12)`.
 - **Neon accents emit light:** interactive glows are `box-shadow: 0 0 16px rgba(0,229,255,0.45)`-style emissions, not elevation shadows.
-- **Surfaces wear neon rims:** nav, kickers, the hero panel, and cards carry cyan-rimmed borders (`rgba(0,229,255,~0.4)`) over a saturated sky wash with a cyan-to-magenta diagonal sheen; hovering cards, section titles, nav links, and link cards fires a chromatic split (cyan/magenta offsets), extending the glitch beyond the hero title.
+- **Surfaces wear neon rims:** nav, kickers, the hero panel, and cards carry cyan-rimmed borders (`rgba(0,229,255,~0.4)`) over a saturated sky wash with a cyan-to-magenta diagonal sheen; hovering cards, nav links, and link cards fires a chromatic split (cyan/magenta offsets); section titles carry the full hero-style glitch — cyan and magenta copies of the header split apart on hover via `data-text` pseudo-elements — so the glitch reads across every major heading, not just the hero title.
 
 ## Shapes
 

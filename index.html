@@ -122,6 +122,9 @@
 			top: var(--space-md);
 			left: 50%;
 			transform: translateX(-50%);
+			/* max-content escapes the halved available space of a left:50% fixed box */
+			width: max-content;
+			max-width: calc(100% - 2 * var(--space-md));
 			z-index: 10;
 			display: flex;
 			gap: var(--space-xs);
@@ -274,15 +277,19 @@
 		}
 
 		/* ===== Responsive ===== */
-		@media screen and (max-width: 720px) {
+		/* Stack below 860px: a full-width centered nav would crowd the corner switcher */
+		@media screen and (max-width: 860px) {
+			/* Stack the controls: switcher on top, nav below it */
 			#nav {
+				top: 76px;
 				padding: var(--space-xs) var(--space-sm);
-				max-width: calc(100% - 160px);
+				max-width: calc(100% - 2 * var(--space-md));
 				flex-wrap: wrap;
 				justify-content: center;
 			}
 
 			.theme-switcher {
+				top: var(--space-sm);
 				right: var(--space-md);
 			}
 
@@ -339,7 +346,7 @@
 	<main id="content" tabindex="-1">
 		<section id="about" class="section container">
 			<span class="section-kicker">Hello</span>
-			<h2 class="section-title">About Me</h2>
+			<h2 class="section-title" data-text="About Me">About Me</h2>
 
 			<article class="card">
 				<h3>A Wide Range Of Experience</h3>
@@ -374,7 +381,7 @@
 
 		<section id="career" class="section container">
 			<span class="section-kicker">Track record</span>
-			<h2 class="section-title">Formal Experience</h2>
+			<h2 class="section-title" data-text="Formal Experience">Formal Experience</h2>
 
 			<article class="card">
 				<h3>Full Stack Developer, Baldor Specialty Foods</h3>
@@ -435,7 +442,7 @@
 
 		<section id="projects" class="section container">
 			<span class="section-kicker">Side quests</span>
-			<h2 class="section-title">Informal Experience, Other Projects</h2>
+			<h2 class="section-title" data-text="Informal Experience, Other Projects">Informal Experience, Other Projects</h2>
 
 			<article class="card">
 				<div class="card-title-row">
@@ -491,7 +498,7 @@
 
 	<footer id="links" class="container">
 		<span class="section-kicker">Connect</span>
-		<h2 class="section-title">Links</h2>
+		<h2 class="section-title" data-text="Links">Links</h2>
 		<div class="links-grid">
 			<a class="link-card" href="https://github.com/ypinskiy/">
 				<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

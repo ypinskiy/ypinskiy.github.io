@@ -98,17 +98,48 @@ a:focus-visible,
 
 /* ===== Section headings & kickers ===== */
 .section-title {
+	/* the glitch pseudo-elements anchor to the heading, not the page */
+	position: relative;
 	font-family: var(--font-display);
 	font-size: 32px;
 	font-weight: 600;
 	line-height: 1.2;
 	letter-spacing: -0.01em;
-	transition: text-shadow 240ms ease-in-out;
 }
 
-/* Chromatic split on section titles — hover-triggered, never looping */
-.section-title:hover {
-	text-shadow: -2px 0 rgba(255, 62, 200, 0.55), 2px 0 rgba(0, 229, 255, 0.55);
+/* Full hero-style glitch on section titles — RGB separation on hover, never looping */
+.section-title::before,
+.section-title::after {
+	content: attr(data-text);
+	position: absolute;
+	inset: 0;
+	font-family: var(--font-display);
+	font-size: 32px;
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+	text-align: center;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 240ms ease-in-out, transform 240ms ease-in-out;
+}
+
+.section-title::before {
+	color: var(--neon-cyan);
+}
+
+.section-title::after {
+	color: var(--neon-magenta);
+}
+
+.section-title:hover::before {
+	opacity: 0.6;
+	transform: translate(-2px, -1px);
+}
+
+.section-title:hover::after {
+	opacity: 0.5;
+	transform: translate(2px, 1px);
 }
 
 .section-kicker {
